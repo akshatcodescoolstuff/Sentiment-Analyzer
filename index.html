@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Twittrain - Twitter Comment Trainer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h2 class="sr-only">Twitter comment trainer — compose tweets, rate them as good, bad, or worst, and export labeled data for API training.</h2>
+
+    <div class="app">
+      <div class="sidebar">
+        <h1><span style="color:#1d9bf0;font-size:22px">✦</span> Twittrain</h1>
+        <div class="nav-item active"><span class="nav-icon">⌂</span> Home</div>
+        <div class="nav-item"><span class="nav-icon">◉</span> Explore</div>
+        <div class="nav-item"><span class="nav-icon">♡</span> Notifications</div>
+        <div class="nav-item"><span class="nav-icon">✉</span> Messages</div>
+        <div class="nav-item" onclick="sendPrompt('Show me how to use this Twitter clone to train my comment rating API')"><span class="nav-icon">?</span> How to use ↗</div>
+        <button class="tweet-btn" onclick="document.getElementById('compose-area').focus()">+ Post</button>
+      </div>
+
+      <div class="main">
+        <div class="topbar">
+          <span>Twittrain - Sentiment Analysis</span>
+        </div>
+
+        <div class="compose">
+          <div class="avatar">U</div>
+          <textarea id="compose-area" rows="3" placeholder="What's happening? (share your thoughts and see sentiment analysis)" style="width:100%"></textarea>
+        </div>
+        <div class="compose-actions">
+          <button class="post-btn" onclick="postTweet()">Post</button>
+          <button class="post-btn" onclick="testSentiment()" style="margin-left: 8px; background: #28a745;">Analyze Sentiment</button>
+        </div>
+
+        <div class="feed" id="feed"></div>
+      
+      <div class="analytics-section" style="margin-top: 30px; padding: 20px; background: var(--color-background-secondary); border-radius: var(--border-radius-lg);">
+        <h2>Analytics Dashboard</h2>
+        <p>Total Posts: <span id="totalPosts">0</span></p>
+        
+        <div style="margin-top: 20px; max-width: 300px;">
+          <canvas id="sentimentChart" width="300" height="150"></canvas>
+        </div>
+      </div>
+      
+      <div class="panel">
+        <h2>Chatbot Consultation</h2>
+        
+        <div id="chatBox" style="border:1px solid #ccc; padding:10px; height:200px; overflow-y:auto;"></div>
+
+        <div style="display: flex; gap: 10px; margin-top: 10px;">
+          <input id="chatInput" placeholder="Type your message..." style="flex: 1;" />
+          <button onclick="testMicrophone()" style="padding: 12px 16px; background: linear-gradient(135deg, #ffc107, #ff9800); color: white; border: none; border-radius: 25px; cursor: pointer; font-size: 14px; font-weight: 600; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(255, 193, 7, 0.3);">🔊 Test Mic</button>
+          <button onclick="startVoice()" style="padding: 12px 16px; background: linear-gradient(135deg, #28a745, #20c997); color: white; border: none; border-radius: 25px; cursor: pointer; font-size: 14px; font-weight: 600; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);">🎤 Speak</button>
+          <button onclick="sendMessage()">Send</button>
+        </div>
+      </div>
+      
+      <div class="panel">
+        <div class="panel-title">Sentiment Analysis Stats</div>
+        <div class="stat-row"><span>Total comments</span><span class="stat-num s-total" id="s-total">0</span></div>
+        <div class="stat-row"><span>Positive</span><span class="stat-num s-good" id="s-positive">0</span></div>
+        <div class="stat-row"><span>Negative</span><span class="stat-num s-bad" id="s-negative">0</span></div>
+        <div class="stat-row"><span>Neutral</span><span class="stat-num s-worst" id="s-neutral">0</span></div>
+        <div class="stat-row"><span>Analyzed</span><span class="stat-num" id="s-analyzed">0 / 0</span></div>
+        <hr class="divider">
+        <div class="panel-title">Export data</div>
+        <button class="export-btn primary" onclick="exportJSON()">Export JSON (training)</button>
+        <button class="export-btn" onclick="exportCSV()">Export CSV</button>
+        <hr class="divider">
+        <div class="panel-title">Bulk import</div>
+        <textarea id="bulk-area" rows="4" placeholder="Paste one tweet per line..." style="width:100%;font-size:13px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:8px;background:transparent;color:var(--color-text-primary);resize:vertical;font-family:var(--font-sans)"></textarea>
+        <button class="export-btn" style="margin-top:6px" onclick="bulkImport()">Import tweets</button>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="ser.js"></script>
+</body>
+</html>
